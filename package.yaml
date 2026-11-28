@@ -39,6 +39,7 @@ library:
   - cbits/num_sum_of_squares_le.c
   cc-options: "-O3"
   exposed-modules:
+  - Data.Chimera.WordSet
   - Data.WordSet
   - Math.Combinatorics.Binomial
   - Math.Combinatorics.Partition
@@ -74,6 +75,7 @@ library:
   - list-duplicate
   - mod
   - primesieve
+  - primitive
   - semirings
   - type-natural
   - vector

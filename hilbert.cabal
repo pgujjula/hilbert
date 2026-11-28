@@ -25,6 +25,7 @@ source-repository head
 
 library
   exposed-modules:
+      Data.Chimera.WordSet
       Data.WordSet
       Math.Combinatorics.Binomial
       Math.Combinatorics.Partition
@@ -67,6 +68,7 @@ library
     , list-duplicate
     , mod
     , primesieve
+    , primitive
     , semirings
     , type-natural
     , vector

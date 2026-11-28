@@ -9,6 +9,7 @@ module Data.WordSet
     empty,
     singleton,
     fromList,
+    fromAscList,
 
     -- * Insertion
     insert,
@@ -34,6 +35,9 @@ module Data.WordSet
     -- * Filter
     filter,
     partition,
+
+    -- * Conversion
+    toAscList
   )
 where
 
@@ -47,6 +51,7 @@ import GHC.Word (Word (W#))
 import Prelude hiding (filter, null)
 
 newtype WordSet = WordSet {unWordSet :: IntSet}
+  deriving (Show)
 
 type Key = Word
 
@@ -58,6 +63,18 @@ singleton = WordSet . IntSet.singleton . word2Int
 
 fromList :: [Key] -> WordSet
 fromList = WordSet . IntSet.fromList . map word2Int
+
+-- WARNING: All keys must either be in the range [0 .. 2^63 - 1] or
+-- [2^63 .. 2^64 - 1]. Mixing keys from these two ranges will case problems, as
+-- Word-based and Int-based orderings diverge.
+fromAscList :: [Key] -> WordSet
+fromAscList = WordSet . IntSet.fromAscList . map word2Int
+
+-- WARNING: All keys must either be in the range [0 .. 2^63 - 1] or
+-- [2^63 .. 2^64 - 1]. Mixing keys from these two ranges will case problems, as
+-- Word-based and Int-based orderings diverge.
+toAscList :: WordSet -> [Key]
+toAscList = map int2Word . IntSet.toAscList . unWordSet
 
 insert :: Key -> WordSet -> WordSet
 insert k set = WordSet (IntSet.insert (word2Int k) (unWordSet set))
@@ -105,6 +122,7 @@ filter f = WordSet . IntSet.filter (f . int2Word) . unWordSet
 partition :: (Key -> Bool) -> WordSet -> (WordSet, WordSet)
 partition f = bimap WordSet WordSet . IntSet.partition (f . int2Word) . unWordSet
 
+-- TODO: Refactor somewhere permanent
 -- | Lifted @'word2Int#'@.
 word2Int :: Word -> Int
 word2Int (W# w) = I# (word2Int# w)
